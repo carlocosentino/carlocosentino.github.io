@@ -1,0 +1,39 @@
+{{- /* Aviso de cookies (LGPD). Aparece só quando há pixel configurado e o
+     visitante ainda não escolheu. "Aceitar" carrega o Meta Pixel; "Recusar"
+     não carrega nada. A escolha pode ser revista pelo link "Preferências de
+     cookies" da página /privacidade/. */ -}}
+{{- $pixel := site.Params.hugoblox.marketing.meta_pixel_id | default "" -}}
+{{- if and $pixel hugo.IsProduction -}}
+<div id="cc-aviso-cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies"
+     style="display:none;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;max-width:42rem;margin:0 auto;padding:1rem 1.25rem;border-radius:.75rem;background:#1f2937;color:#f9fafb;font-size:.9rem;line-height:1.45;box-shadow:0 10px 25px rgba(0,0,0,.25)">
+  <p style="margin:0 0 .75rem 0">
+    Este site usa cookies de marketing (Meta Pixel) para medir visitas e mostrar conteúdo
+    relacionado nas redes da Meta. Nada é coletado sem o seu consentimento.
+    <a href="{{ "privacidade/" | relURL }}" style="color:#93c5fd;text-decoration:underline">Saiba mais</a>.
+  </p>
+  <div style="display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap">
+    <button type="button" id="cc-recusar" style="padding:.45rem 1rem;border-radius:.5rem;border:1px solid #9ca3af;background:transparent;color:#f9fafb;cursor:pointer">Recusar</button>
+    <button type="button" id="cc-aceitar" style="padding:.45rem 1rem;border-radius:.5rem;border:0;background:#2563eb;color:#fff;cursor:pointer">Aceitar</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'cc_consent_marketing';
+    var box = document.getElementById('cc-aviso-cookies');
+    function escolha() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function salvar(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    if (!escolha()) { box.style.display = 'block'; }
+    document.getElementById('cc-aceitar').addEventListener('click', function () {
+      salvar('aceito'); box.style.display = 'none';
+      if (window.ccLoadMetaPixel) { window.ccLoadMetaPixel(); }
+    });
+    document.getElementById('cc-recusar').addEventListener('click', function () {
+      salvar('recusado'); box.style.display = 'none';
+    });
+    window.ccRevisarCookies = function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      location.reload();
+    };
+  })();
+</script>
+{{- end -}}

@@ -1,0 +1,24 @@
+{{- /* Meta Pixel com consentimento prévio (LGPD).
+     O código do pixel só é carregado depois que o visitante clica em "Aceitar"
+     no aviso de cookies (hooks/footer-start/aviso-cookies.html). A escolha fica
+     guardada no navegador do visitante (localStorage, chave cc_consent_marketing).
+     O ID vem de params.yaml > marketing.meta_pixel_id; vazio, nada é carregado. */ -}}
+{{- $pixel := site.Params.hugoblox.marketing.meta_pixel_id | default "" -}}
+{{- if and $pixel hugo.IsProduction -}}
+<script>
+  window.ccMetaPixelId = "{{ $pixel }}";
+  window.ccLoadMetaPixel = function () {
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.ccMetaPixelId);
+    fbq('track', 'PageView');
+  };
+  try {
+    if (localStorage.getItem('cc_consent_marketing') === 'aceito') { window.ccLoadMetaPixel(); }
+  } catch (e) {}
+</script>
+{{- end -}}
