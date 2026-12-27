@@ -14,7 +14,7 @@ Faculdade.
 
 A sessão percorreu os temas que devem organizar o debate trabalhista
 brasileiro neste segundo semestre: a licitude da pejotização, objeto do
-Tema 1.232 do Supremo Tribunal Federal; a competência para apreciar
+Tema 1.389 do Supremo Tribunal Federal; a competência para apreciar
 vínculo em contratos civis de prestação de serviços, do Tema 1.291; os
 limites do negociado sobre o legislado, fixados no Tema 1.046; e a
 regulamentação do trabalho em plataformas digitais.
