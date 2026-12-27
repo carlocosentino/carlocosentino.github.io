@@ -199,6 +199,13 @@ hugoblox:
       shortname: ""
 
   # ────────────────────────────────────────────────────────────────────────────
+  # MARKETING (local: layouts/_partials/hooks/head-end/meta-pixel.html)
+  # Meta Pixel só carrega após consentimento no aviso de cookies (LGPD)
+  # ────────────────────────────────────────────────────────────────────────────
+  marketing:
+    meta_pixel_id: "1519081673697838" # ID do pixel do portfólio Carlo Cosentino
+
+  # ────────────────────────────────────────────────────────────────────────────
   # ANALYTICS
   # Traffic and behavior analytics
   # ────────────────────────────────────────────────────────────────────────────
