@@ -1,0 +1,18 @@
+---
+title: "Consciência e luta de classes dos entregadores na economia do compartilhamento plataformizada: proposições iniciais para além do conceito de racionalidade neoliberal"
+authors:
+  - "Ygor Leonardo de Sousa Araújo"
+  - "me"
+date: "2026-01-01"
+publication_types: ["chapter"]
+publication:
+  name: "Estudos críticos de Direito do Trabalho: neoliberalismo, plataformização e gênero"
+  publisher: "RTM"
+  pages: "69--89"
+abstract: |-
+  Capítulo do livro Estudos críticos de Direito do Trabalho: neoliberalismo, plataformização e gênero (RTM, 2026, p. 69-89), em coautoria com Ygor Leonardo de Sousa Araújo. Um trabalho de mesmo título foi publicado em 2023 nos anais do RENAPEDTS.
+featured: false
+hugoblox:
+  ids:
+    isbn: "9786555092967"
+---
