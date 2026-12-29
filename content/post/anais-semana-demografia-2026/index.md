@@ -1,7 +1,7 @@
 ---
 title: "Trabalho publicado nos Anais da IV Semana da Demografia"
 summary: "Texto sobre vigilância algorítmica, adoecimento e direito à desconexão integra os anais do evento do Nepo/Unicamp."
-date: 2026-07-29
+date: 2026-04-06
 authors: [me]
 tags: [Produção acadêmica, Trabalho e tecnologia]
 featured: true
