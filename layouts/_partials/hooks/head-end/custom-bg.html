@@ -173,6 +173,10 @@
   /* Card de podcast com capa do episódio (home) */
   .pod-card__cover{flex:0 0 auto;width:60px;height:60px;border-radius:8px;object-fit:cover;display:block;background:#000}
   .pod-card__meta{font-size:.78rem;color:#8a93a0;margin-top:.25rem}
+  /* Episódio disponível também no YouTube: os dois links, um abaixo do outro */
+  a.pod-card__title{text-decoration:none}
+  .pod-card__links{display:flex;flex-direction:column;align-items:flex-start;margin-top:.35rem;font-size:.84rem}
+  .pod-card__links a{padding:.22rem 0;color:#9db4cc;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>
 (function(){
@@ -206,6 +210,8 @@
       var tt=e.getElementsByTagName('title');
       if(id)vids.push({id:id,title:tt.length?tt[0].textContent:''});
     }
+    var skip=(el.dataset.ytSkip||'').split(',');
+    vids=vids.filter(function(v){return skip.indexOf(v.id)<0;});
     vids=pinned.concat(vids.slice(0,count));
     var seen={},out=[];
     vids.forEach(function(v){if(!seen[v.id]){seen[v.id]=1;out.push(v);}});
@@ -222,6 +228,14 @@
     if(e.date){var d=new Date(e.date);if(!isNaN(d))ds=d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});}
     if(e.cover){
       var meta=[ds,fmtDur(e.dur)].filter(Boolean).join(' · ');
+      if(e.yt){
+        return '<div class="pod-card pod-card--cover">'+
+          (e.img?'<img class="pod-card__cover" loading="lazy" src="'+esc(e.img)+'" alt="">':'')+
+          '<span class="pod-card__body"><a class="pod-card__title" href="'+e.link+'" target="_blank" rel="noopener">'+esc(e.title)+'</a>'+
+          (meta?'<span class="pod-card__meta">'+esc(meta)+'</span>':'')+
+          '<span class="pod-card__links"><a href="'+e.link+'" target="_blank" rel="noopener">Ouvir no Spotify</a>'+
+          '<a href="https://www.youtube.com/watch?v='+e.yt+'" target="_blank" rel="noopener">Ouvir no YouTube</a></span></span></div>';
+      }
       return '<a class="pod-card pod-card--cover" href="'+e.link+'" target="_blank" rel="noopener">'+
         (e.img?'<img class="pod-card__cover" loading="lazy" src="'+esc(e.img)+'" alt="">':'<span class="pod-card__icon">'+POD_SVG+'</span>')+
         '<span class="pod-card__body"><span class="pod-card__title">'+esc(e.title)+'</span>'+
@@ -237,12 +251,13 @@
     var doc=new DOMParser().parseFromString(xml,'text/xml');
     var chImg='',ci=doc.getElementsByTagName('itunes:image');if(ci.length)chImg=ci[0].getAttribute('href')||'';
     if(!chImg){var u=doc.querySelector('channel>image>url');if(u)chImg=u.textContent.trim();}
+    var yts={};(el.dataset.podYt||'').split('||').forEach(function(p){var k=p.split('::');if(k[1])yts[k[0].trim()]=k[1];});
     var items=doc.getElementsByTagName('item'),out=[];
     for(var i=0;i<items.length&&out.length<count;i++){
       var it=items[i],tt=it.getElementsByTagName('title'),ll=it.getElementsByTagName('link'),pp=it.getElementsByTagName('pubDate');
       var im=it.getElementsByTagName('itunes:image'),img=(im.length&&im[0].getAttribute('href'))||chImg;
       var du=it.getElementsByTagName('itunes:duration'),dur=du.length?du[0].textContent.trim():'';
-      out.push({title:tt.length?tt[0].textContent:'',link:ll.length?ll[0].textContent.trim():'#',date:pp.length?pp[0].textContent:'',img:img,dur:dur,cover:cover});
+      out.push({yt:yts[tt.length?tt[0].textContent.trim():''],title:tt.length?tt[0].textContent:'',link:ll.length?ll[0].textContent.trim():'#',date:pp.length?pp[0].textContent:'',img:img,dur:dur,cover:cover});
     }
     if(out.length)el.innerHTML=out.map(podCard).join('');
   }
