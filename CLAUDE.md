@@ -104,6 +104,8 @@ the HugoBlox modules. Be careful here — these override theme behaviour:
   dark background look "wrong", this file is almost certainly the cause.**
 - `hooks/head-end/github-button.html` — loads the GitHub buttons script.
 - `views/card.html` — overrides the collection card view (used by `block: collection`).
+- `views/noticias-home*.html` — "Notícias" strip on the home page (three latest posts, by date): cards on
+  desktop, compact list on mobile.
 
 When changing visual behaviour, prefer adjusting these hooks/overrides over fighting the theme.
 The home/profile pages also carry their own scoped inline CSS inside the Markdown blocks.

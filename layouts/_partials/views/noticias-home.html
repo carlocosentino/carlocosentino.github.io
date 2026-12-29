@@ -1,0 +1,15 @@
+{{- $item := .item -}}
+<li class="nh__item">
+  <a class="nh__link" href="{{ $item.RelPermalink }}">
+    <span class="nh__img">
+      {{- with partial "functions/get_featured_image.html" $item -}}
+        {{- $img := .Fill "640x360 Top webp" -}}
+        <img src="{{ $img.RelPermalink }}" width="640" height="360" alt="" loading="lazy" decoding="async">
+      {{- end -}}
+    </span>
+    <span class="nh__txt">
+      <time class="nh__data" datetime="{{ $item.Date.Format "2006-01-02" }}">{{ $item.Date | time.Format "2 de January de 2006" }}</time>
+      <span class="nh__tit">{{ $item.LinkTitle }}</span>
+    </span>
+  </a>
+</li>
