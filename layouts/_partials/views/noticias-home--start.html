@@ -1,0 +1,22 @@
+{{- /* Faixa de notícias da home: no computador, três cartões com foto; no celular, lista compacta */ -}}
+<style>
+.nh{list-style:none;margin:0;padding:0;width:100%;max-width:1024px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+.nh__item{margin:0;padding:0}
+.nh__link{display:block;height:100%;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03);color:inherit;text-decoration:none;transition:background .2s}
+.nh__link:hover{background:rgba(255,255,255,.07)}
+.nh__link:focus-visible{outline:2px solid #9db4cc;outline-offset:3px}
+.nh__img{display:block;aspect-ratio:16/9;background:#1b2029;overflow:hidden}
+.nh__img img{display:block;width:100%;height:100%;object-fit:cover}
+.nh__txt{display:block;padding:1rem 1.1rem 1.25rem}
+.nh__data{display:block;font-size:.8rem;color:#9aa4b1;margin-bottom:.4rem}
+.nh__tit{display:block;font-size:1.05rem;font-weight:700;line-height:1.35;color:#f3f4f6}
+@media(max-width:767px){
+.nh{grid-template-columns:1fr;gap:.8rem}
+.nh__link{display:flex;align-items:center;gap:.9rem;padding:.7rem}
+.nh__img{flex:0 0 112px;border-radius:8px}
+.nh__txt{padding:0;min-width:0}
+.nh__data{font-size:.76rem;margin-bottom:.2rem}
+.nh__tit{font-size:.95rem;line-height:1.3}
+}
+</style>
+<ul class="nh">

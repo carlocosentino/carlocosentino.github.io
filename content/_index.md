@@ -49,6 +49,20 @@ sections:
       spacing:
         padding: ['0', '0', '0', '0']
   - block: collection
+    id: noticias-home
+    content:
+      title: Notícias
+      count: 3
+      sort_by: Date
+      order: desc
+      filters:
+        folders:
+          - post
+      archive:
+        enable: false
+    design:
+      view: noticias-home
+  - block: collection
     id: papers
     content:
       title: Publicações
