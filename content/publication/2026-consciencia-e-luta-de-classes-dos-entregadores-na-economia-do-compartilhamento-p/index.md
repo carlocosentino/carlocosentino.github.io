@@ -10,7 +10,7 @@ publication:
   publisher: "RTM"
   pages: "69--89"
 abstract: |-
-  Capítulo do livro Estudos críticos de Direito do Trabalho: neoliberalismo, plataformização e gênero (RTM, 2026, p. 69-89), em coautoria com Ygor Leonardo de Sousa Araújo. Um trabalho de mesmo título foi publicado em 2023 nos anais do RENAPEDTS.
+  O capítulo discute a hipótese de que a possível rejeição à condição de celetista não é escolha pela precariedade nem adesão automática à racionalidade neoliberal. Situa essa posição no longo ciclo de exclusão de pobres, negros e, em especial, mulheres negras do mercado formal de trabalho.
 featured: false
 hugoblox:
   ids:
